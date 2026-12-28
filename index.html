@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>Invoice Maker</title>
+<title>برنامج الفواتير</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ui:#eef1f5;--bar:#ffffff;--uit:#18202b;
@@ -15,22 +15,22 @@
   :root:not([data-theme=light]){--ui:#14171c;--bar:#1f2530;--uit:#eef1f6;color-scheme:dark}
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ui);font-family:'Inter',system-ui,sans-serif;color:var(--uit);direction:ltr;text-align:left}
+body{background:var(--ui);font-family:'Cairo',Tahoma,sans-serif;color:var(--uit)}
 
-/* Form UI */
+/* Form UI (Arabic RTL) */
 #form{max-width:700px;margin:16px auto;padding:0 12px;display:grid;gap:12px}
 .card{background:var(--bar);border:1px solid #8883;border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card h2,.wide,#items{grid-column:1/-1}
-.card h2{font-size:15px;font-weight:800;color:#2f6fed;letter-spacing:.3px;text-transform:uppercase;margin-bottom:2px}
-.card label{display:grid;gap:4px;font-size:12.5px;font-weight:600;align-content:start;min-width:0}
+.card h2{font-size:16px;font-weight:800;color:#5f9a2c;margin-bottom:2px}
+.card label{display:grid;gap:4px;font-size:13px;font-weight:600;align-content:start;min-width:0}
 #form input,#form textarea{width:100%;min-width:0;background:var(--ui);color:inherit;border:1px solid #8884;border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
 #form input[type=color]{height:40px;padding:3px;cursor:pointer}
 .tpl-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #form button{border:0;border-radius:9px;padding:11px 12px;font:inherit;font-size:13px;font-weight:700;background:#8882;color:inherit;cursor:pointer;transition:.15s}
 #form button:hover{filter:brightness(.95)}
-#form button.active{background:#2f6fed;color:#fff}
+#form button.active{background:#4f8522;color:#fff}
 .actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-#pdf{background:#16a34a!important;color:#fff!important}
+#pdf{background:#4f8522!important;color:#fff!important}
 #printBtn{background:#2f6fed!important;color:#fff!important}
 .item{display:grid;grid-template-columns:2fr 1fr 1fr .8fr 38px;gap:6px;margin-bottom:8px}
 #form .item button{padding:0;background:#dc2626;color:#fff;font-size:16px}
@@ -42,46 +42,48 @@ body.two .wrap:not(#t2){display:none}
 #t2{display:none}
 body.two #t2{display:block}
 
-/* Shared Party Card */
-.pcard{font-size:12px;line-height:1.5;text-align:left}
-.pcard .ph{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--h2,var(--head));margin-bottom:4px}
-.pcard .pn{font-size:14px;font-weight:800;margin-bottom:2px}
-.pcard .pl{color:inherit;opacity:.92}
+/* Invoice Base (English LTR) */
+.sheet,.t2page{font-family:'Inter',system-ui,sans-serif;direction:ltr;text-align:left}
+
+/* Shared Header & Side-by-Side Parties (Separate from Logo) */
+.inv-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:14px;border-bottom:2px solid var(--ln2,var(--line))}
+.logo-box{width:165px;height:66px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;border-radius:6px;background:var(--h2,var(--head));color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
+.logo-box.has-img{background:transparent;justify-content:flex-start}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain}
+.inv-title-block{text-align:right}
+.inv-title-block .inv-big{font-size:34px;font-weight:800;line-height:1.05;color:var(--h2,var(--head));letter-spacing:1px}
+.inv-title-block .inv-sub{font-size:12.5px;margin-top:4px;line-height:1.45}
+
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:14px 0 16px;align-items:stretch}
+.pcard{font-size:12px;line-height:1.55;text-align:left;border:1px solid #0001;border-left:4px solid var(--h2,var(--head));border-radius:6px;padding:10px 14px;background:rgba(255,255,255,0.65)}
+.pcard .ph{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--h2,var(--head));margin-bottom:5px}
+.pcard .pn{font-size:14px;font-weight:800;margin-bottom:3px}
+.pcard .pl{opacity:.92}
 .pcard .pl span{font-weight:600}
 
 /* Template 1: Landscape A4 */
 .sheet{width:1122px;height:793px;margin:0 auto 14px;background:var(--paper);color:var(--ink);padding:26px;display:flex;flex-direction:column;font-size:13px;line-height:1.45;position:relative;box-shadow:0 4px 20px #0001}
 .inner{background:var(--tint);flex:1;display:flex;flex-direction:column;padding:18px 24px;border:1px solid #0001}
-.top{display:grid;grid-template-columns:1.25fr 1.25fr .85fr;gap:16px;align-items:start;margin-bottom:10px}
-.logo{width:150px;height:62px;background:var(--head);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;font-weight:800;font-size:15px;border-radius:6px;margin-bottom:6px}
-.logo img{width:100%;height:100%;object-fit:contain;background:var(--paper)}
-.t1-inv{text-align:right}
-.inv{font-size:36px;font-weight:800;line-height:1.05;color:var(--head);letter-spacing:1px}
-.meta{display:grid;grid-template-columns:1fr 1fr 1fr 1.2fr;gap:10px;padding:8px 0;margin-bottom:8px;border-top:2px solid var(--line);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
+.sheet .parties{margin:12px 0}
+.sheet .pcard{padding:8px 12px;font-size:11.5px}
 table{width:100%;border-collapse:collapse;table-layout:fixed;flex:1;border:2px solid var(--line)}
-th{background:var(--head);color:#fff;border:1px solid var(--line);height:38px;padding:0 8px;text-align:left;font-size:12px;text-transform:uppercase}
+th{background:var(--head);color:#fff;border:1px solid var(--line);height:36px;padding:0 10px;text-align:left;font-size:12px;text-transform:uppercase}
 th.num,td.num{text-align:right}
 th.ctr,td.ctr{text-align:center}
-td{border-inline:1px solid var(--line);padding:5px 8px;height:28px;vertical-align:top;text-align:left}
+td{border-inline:1px solid var(--line);padding:5px 10px;height:28px;vertical-align:top;text-align:left}
 tr.fill td{height:auto}
-.sum td{height:24px;padding:2px 8px;border-top:1px solid #0002}
+.sum td{height:24px;padding:2px 10px;border-top:1px solid #0002}
 .sum td.t{text-align:right;font-weight:600}
-.del{border:0;background:none;color:#dc2626;cursor:pointer;font-size:15px;font-weight:800;margin-left:4px}
-.foot{display:flex;justify-content:space-between;padding:8px 40px 0;font-weight:600;font-size:12.5px}
-.capture .del{visibility:hidden}
+.foot{display:flex;justify-content:space-between;padding:8px 20px 0;font-weight:600;font-size:12px}
 
 /* Portrait Templates 2-6 */
-.t2page{width:794px;height:1123px;margin:0 auto 14px;background:var(--bg2);color:var(--ink2);position:relative;overflow:hidden;padding:38px 44px;font-size:13px;line-height:1.5;box-shadow:0 4px 20px #0001;text-align:left;direction:ltr}
+.t2page{width:794px;height:1123px;margin:0 auto 14px;background:var(--bg2);color:var(--ink2);position:relative;overflow:hidden;padding:38px 44px;font-size:13px;line-height:1.5;box-shadow:0 4px 20px #0001}
 .t2page>*{position:relative}
-.t2page table{flex:none;height:auto;border:0;table-layout:fixed;margin-top:8px}
+.t2page table{flex:none;height:auto;border:0;table-layout:fixed;margin-top:4px}
 .t2page th{background:var(--h2);color:#fff;border:0;height:36px;padding:0 10px;text-align:left;font-size:12px}
 .t2page td{border:0;border-bottom:1px solid var(--ln2);height:34px;vertical-align:middle;padding:4px 10px;text-align:left}
 .t2page th.num,.t2page td.num{text-align:right}
 .t2page th.ctr,.t2page td.ctr{text-align:center}
-.parties{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0 14px}
-.parties .pcard{border-left:3px solid var(--h2);padding-left:12px}
-.company-logo{max-width:150px;max-height:56px;display:block;margin-bottom:6px;object-fit:contain}
-.company-logo-ph{display:inline-flex;align-items:center;justify-content:center;width:120px;height:40px;background:var(--h2);color:#fff;font-weight:800;font-size:12px;border-radius:4px;margin-bottom:6px}
 .end{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;padding-top:16px}
 .end p{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln2);padding:5px 0;font-weight:700;font-size:13px}
 .end p.grand{font-size:15px;font-weight:800;color:var(--h2);border-bottom:2px solid var(--h2)}
@@ -90,34 +92,26 @@ tr.fill td{height:auto}
 .t2page .blob{position:absolute;background:var(--h2)}
 .b1{top:-70px;right:-50px;width:300px;height:150px;background:var(--deco)!important;border-radius:45% 0 55% 60%}
 .b2{bottom:-60px;left:-70px;width:250px;height:250px;border-radius:30% 65% 20% 0/45% 40% 25% 0}
-.title{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:5px solid var(--ln2);padding-bottom:8px;font-weight:700}
-.title b{font-size:36px;line-height:1;color:var(--h2)}
 
 /* Template 3: Classic Green */
-.t3 .hd3{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--h2);padding-bottom:8px;margin-bottom:10px}
-.t3 .hd3 b{font-size:28px;color:var(--h2)}
 .t2page.t3 table{border:2px solid var(--ln2)}
 .t2page.t3 th{background:none;color:var(--h2);border:1px solid var(--ln2)}
 .t2page.t3 td{border:1px solid var(--ln2)}
 
 /* Template 4: Modern Wave */
-.t4 .wave{position:absolute;left:-10%;width:120%;height:54px;background:var(--h2)}
-.t4 .top4{display:flex;justify-content:space-between;align-items:center;padding-top:26px;margin-bottom:8px}
-.t4 h1{font-size:32px;font-weight:800;color:var(--h2)}
+.t4 .wave{position:absolute;left:-10%;width:120%;height:50px;background:var(--h2)}
+.t4 .inv-header{padding-top:24px}
 .t2page.t4 table{border:2px solid var(--ln2)}
 .t4 .box4{border:2px solid var(--ln2);padding:10px 12px}
 .t4 .box4 p{display:flex;justify-content:space-between;padding:4px 0;font-weight:600;border-bottom:1px solid #0001}
 .t4 .box4 p:last-child{border:0;font-weight:800;font-size:15px;color:var(--h2)}
 
 /* Template 5: Navy Band */
-.t5 .top5{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.t5 .band{background:var(--h2);color:#fff;font-size:34px;font-weight:800;padding:8px 36px;margin-left:-44px;letter-spacing:2px}
+.t5 .band{background:var(--h2);color:#fff;font-size:32px;font-weight:800;padding:8px 34px;margin-right:-44px;letter-spacing:2px}
 .t2page.t5 td{border:1px solid #9aa3b5}
 .t2page.t5 .foot5{position:absolute;bottom:24px;left:0;right:0;background:var(--h2);color:#fff;display:flex;justify-content:space-between;padding:10px 44px;font-weight:600;font-size:12px}
 
 /* Template 6: Minimal */
-.t6 .hd6{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ln2);padding-bottom:10px;margin-bottom:10px}
-.t6 h1{font-size:32px;font-weight:700;line-height:1}
 .t2page.t6 th{background:var(--h2);color:var(--ink2);border:1px solid var(--ln2)}
 .t2page.t6 td{border:1px solid var(--ln2)}
 .t6 .sum6{margin-left:auto;width:300px;margin-top:14px}
@@ -125,7 +119,7 @@ tr.fill td{height:auto}
 
 @media print{
   body{background:#fff}
-  #form,.del{display:none!important}
+  #form{display:none!important}
   .wrap{padding:0;overflow:visible}
   .sheet,.t2page{margin:0!important;box-shadow:none!important;zoom:1!important;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -135,78 +129,78 @@ tr.fill td{height:auto}
 
 <div id="form">
   <section class="card">
-    <h2>Template</h2>
+    <h2>القالب</h2>
     <div class="tpl-grid">
-      <button id="tp1">1. Blue Landscape</button>
-      <button id="tp2">2. Creative</button>
-      <button id="tp3">3. Classic Green</button>
-      <button id="tp4">4. Modern Wave</button>
-      <button id="tp5">5. Navy Band</button>
-      <button id="tp6">6. Minimal</button>
+      <button id="tp1">القالب الأزرق</button>
+      <button id="tp2">قالب إبداع</button>
+      <button id="tp3">الكلاسيكي الأخضر</button>
+      <button id="tp4">الإنجليزي الأزرق</button>
+      <button id="tp5">القالب الكحلي</button>
+      <button id="tp6">القالب البسيط</button>
     </div>
   </section>
 
   <section class="card">
-    <h2>Invoice Details</h2>
-    <label>Invoice No.<input type="text" id="f-no" value="INV-1001"></label>
-    <label>Invoice Date<input type="date" id="f-date"></label>
-    <label>Invoice Type<input type="text" id="f-kind" value="Tax Invoice"></label>
-    <label>Currency<input type="text" id="f-curr" value="EGP"></label>
-    <label class="wide">Amount Paid (Minimal Template)<input type="text" id="f-paid" inputmode="decimal" value="0"></label>
+    <h2>بيانات الفاتورة</h2>
+    <label>رقم الفاتورة<input type="text" id="f-no" value="INV-1001"></label>
+    <label>التاريخ<input type="date" id="f-date"></label>
+    <label>نوع الفاتورة<input type="text" id="f-kind" value="Tax Invoice"></label>
+    <label>العملة<input type="text" id="f-curr" value="EGP"></label>
+    <label class="wide">المدفوع (للقالب البسيط)<input type="text" id="f-paid" inputmode="decimal" value="0"></label>
   </section>
 
   <section class="card">
-    <h2>From (Your Company / User) & Logo</h2>
-    <label class="wide">Company Logo<input type="file" id="file" accept="image/*"></label>
-    <label class="wide">Name<input type="text" data-p="from.name"></label>
-    <label>Phone<input type="tel" data-p="from.phone"></label>
-    <label>Email<input type="email" data-p="from.email"></label>
-    <label>Website<input type="text" data-p="from.web"></label>
-    <label>Address<input type="text" data-p="from.addr"></label>
-    <label>Tax ID<input type="text" data-p="from.tax"></label>
-    <label>Commercial Register (CR)<input type="text" data-p="from.cr"></label>
+    <h2>الشعار والألوان</h2>
+    <label class="wide">الشعار (اللوجو)<input type="file" id="file" accept="image/*"></label>
+    <label>لون العناوين<input type="color" data-v="head"></label>
+    <label id="tintbox">خلفية الفاتورة<input type="color" data-v="tint"></label>
+    <label>لون الورقة<input type="color" data-v="paper"></label>
+    <label>لون الكتابة<input type="color" data-v="ink"></label>
+    <label id="decobox">لون الزخرفة<input type="color" id="deco"></label>
+    <label>لون الخطوط<input type="color" data-v="line"></label>
   </section>
 
   <section class="card">
-    <h2>To (Client)</h2>
-    <label class="wide">Name<input type="text" data-p="to.name"></label>
-    <label>Phone<input type="tel" data-p="to.phone"></label>
-    <label>Email<input type="email" data-p="to.email"></label>
-    <label>Website<input type="text" data-p="to.web"></label>
-    <label>Address<input type="text" data-p="to.addr"></label>
-    <label>Tax ID<input type="text" data-p="to.tax"></label>
-    <label>Commercial Register (CR)<input type="text" data-p="to.cr"></label>
+    <h2>بيانات الشركة / المستخدم (From)</h2>
+    <label class="wide">الاسم<input type="text" data-p="from.name"></label>
+    <label>التلفون<input type="tel" data-p="from.phone"></label>
+    <label>الإيميل<input type="email" data-p="from.email"></label>
+    <label>الموقع الإلكتروني<input type="text" data-p="from.web"></label>
+    <label>العنوان<input type="text" data-p="from.addr"></label>
+    <label>الرقم الضريبي<input type="text" data-p="from.tax"></label>
+    <label>السجل التجاري<input type="text" data-p="from.cr"></label>
   </section>
 
   <section class="card">
-    <h2>Colors</h2>
-    <label>Primary / Header<input type="color" data-v="head"></label>
-    <label id="tintbox">Inner Background<input type="color" data-v="tint"></label>
-    <label>Paper Color<input type="color" data-v="paper"></label>
-    <label>Text Color<input type="color" data-v="ink"></label>
-    <label id="decobox">Accent Shape<input type="color" id="deco"></label>
-    <label>Border / Line<input type="color" data-v="line"></label>
+    <h2>بيانات العميل (To)</h2>
+    <label class="wide">الاسم<input type="text" data-p="to.name"></label>
+    <label>التلفون<input type="tel" data-p="to.phone"></label>
+    <label>الإيميل<input type="email" data-p="to.email"></label>
+    <label>الموقع الإلكتروني<input type="text" data-p="to.web"></label>
+    <label>العنوان<input type="text" data-p="to.addr"></label>
+    <label>الرقم الضريبي<input type="text" data-p="to.tax"></label>
+    <label>السجل التجاري<input type="text" data-p="to.cr"></label>
   </section>
 
   <section class="card">
-    <h2>Items (Description / Code / Price / Qty)</h2>
+    <h2>الأصناف (الاسم / الكود / السعر / الكمية)</h2>
     <div id="items"></div>
-    <button class="wide" id="add">+ Add Item</button>
+    <button class="wide" id="add">+ إضافة صنف</button>
   </section>
 
   <section class="card">
-    <h2>Totals & Notes</h2>
-    <label>Discount %<input type="text" id="f-rate" inputmode="decimal" value="0"></label>
-    <label>Tax %<input type="text" id="f-tax" inputmode="decimal" value="14"></label>
-    <label class="wide">Shipping / Extra<input type="text" id="f-extra" inputmode="decimal" value="0"></label>
-    <label class="wide">Payment Method / Status<textarea rows="2" id="f-pay">Bank Transfer / Paid</textarea></label>
-    <label class="wide">Terms & Conditions<input type="text" id="f-terms" value="Thank you for your business. Payment is due within 14 days."></label>
+    <h2>الحسابات والملاحظات</h2>
+    <label>الخصم %<input type="text" id="f-rate" inputmode="decimal" value="0"></label>
+    <label>الضريبة %<input type="text" id="f-tax" inputmode="decimal" value="14"></label>
+    <label class="wide">الشحن / الإضافة<input type="text" id="f-extra" inputmode="decimal" value="0"></label>
+    <label class="wide">حالة / طريقة الدفع<textarea rows="2" id="f-pay">Bank Transfer / Paid</textarea></label>
+    <label class="wide">الشروط والأحكام<input type="text" id="f-terms" value="Thank you for your business. Payment is due within 14 days."></label>
   </section>
 
   <div class="actions">
-    <button id="pdf">Save PDF</button>
-    <button id="printBtn">Print / PDF</button>
-    <button id="reset">New Invoice (+1)</button>
+    <button id="pdf">حفظ PDF</button>
+    <button id="printBtn">طباعة / PDF</button>
+    <button id="reset">فاتورة جديدة (+1)</button>
   </div>
 </div>
 
@@ -217,23 +211,21 @@ tr.fill td{height:auto}
 <div class="wrap" id="t1wrap">
   <div id="sheet" class="sheet">
     <div class="inner">
-      <div class="top">
-        <div>
-          <div id="logo" class="logo" title="Click to upload company logo">COMPANY LOGO</div>
-          <div id="t1-from" class="pcard"></div>
-        </div>
-        <div id="t1-to" class="pcard"></div>
-        <div class="t1-inv">
-          <div class="inv">INVOICE</div>
-          <div id="t1-kind" style="font-weight:700;margin-top:4px">Tax Invoice</div>
+      <div class="inv-header">
+        <div id="logo" class="logo-box" title="اضغط لرفع اللوجو">LOGO</div>
+        <div class="inv-title-block">
+          <div class="inv-big">INVOICE</div>
+          <div class="inv-sub">
+            <b id="t1-kind">Tax Invoice</b> &nbsp;|&nbsp;
+            <b>No:</b> <span id="t1-no">INV-1001</span> &nbsp;|&nbsp;
+            <b>Date:</b> <span id="t1-date"></span>
+          </div>
         </div>
       </div>
 
-      <div class="meta">
-        <div>Invoice #: <span id="t1-no">INV-1001</span></div>
-        <div>Date: <span id="t1-date"></span></div>
-        <div>Page: <span id="t1-pg">1</span></div>
-        <div>Status: <span id="t1-pay-top">Bank Transfer / Paid</span></div>
+      <div class="parties">
+        <div id="t1-from" class="pcard"></div>
+        <div id="t1-to" class="pcard"></div>
       </div>
 
       <table>
@@ -267,7 +259,7 @@ tr.fill td{height:auto}
       </table>
 
       <div class="foot">
-        <span id="t1-terms">Thank you for your business.</span>
+        <span><b>Payment:</b> <span id="t1-pay"></span> &nbsp;|&nbsp; <span id="t1-terms"></span></span>
         <span>Authorized Signature: ___________________</span>
       </div>
     </div>
@@ -278,7 +270,7 @@ tr.fill td{height:auto}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),root=document.documentElement;
-const KEY='invoice-en-v1';
+const KEY='invoice-en-v2';
 
 const defaultState={
   tpl:1,
@@ -331,10 +323,10 @@ function partyHTML(p,title){
   return rows.join('');
 }
 
-function companyLogoHTML(){
+function logoBoxHTML(){
   return state.logo
-    ? `<img class="company-logo" src="${esc(state.logo)}" alt="Company Logo">`
-    : `<div class="company-logo-ph">COMPANY LOGO</div>`;
+    ? `<div class="logo-box has-img"><img src="${esc(state.logo)}" alt="Logo"></div>`
+    : `<div class="logo-box">LOGO</div>`;
 }
 
 function calcTotals(){
@@ -359,13 +351,15 @@ function renderAll(){
   const {rows,sub,disc,tax,extra,net}=calcTotals();
 
   // Render Template 1
-  $('#logo').innerHTML=state.logo?`<img src="${esc(state.logo)}" alt="Company Logo">`:'COMPANY LOGO';
+  const logoEl=$('#logo');
+  logoEl.classList.toggle('has-img',!!state.logo);
+  logoEl.innerHTML=state.logo?`<img src="${esc(state.logo)}" alt="Logo">`:'LOGO';
   $('#t1-from').innerHTML=partyHTML(state.from,'From');
-  $('#t1-to').innerHTML=partyHTML(state.to,'To (Client)');
+  $('#t1-to').innerHTML=partyHTML(state.to,'To');
   $('#t1-no').textContent=state.no;
   $('#t1-date').textContent=state.date;
   $('#t1-kind').textContent=state.kind;
-  $('#t1-pay-top').textContent=state.pay;
+  $('#t1-pay').textContent=state.pay;
   $('#t1-terms').textContent=state.terms;
   $('#rate-lbl').textContent=num(state.rate);
   $('#tax-lbl').textContent=num(state.tax);
@@ -413,17 +407,30 @@ function renderAll(){
     <p class="grand"><span>Total</span><span>${fmt(net)}</span></p>
   `;
 
+  const headerBlock=`
+    <div class="inv-header">
+      ${logoBoxHTML()}
+      <div class="inv-title-block">
+        <div class="inv-big">INVOICE</div>
+        <div class="inv-sub">
+          <b>No:</b> ${esc(state.no)}<br>
+          <b>Date:</b> ${esc(state.date)}
+        </div>
+      </div>
+    </div>
+  `;
+
   const partiesBlock=`
     <div class="parties">
-      <div class="pcard">${companyLogoHTML()}${partyHTML(state.from,'From')}</div>
-      <div class="pcard">${partyHTML(state.to,'To (Client)')}</div>
+      <div class="pcard">${partyHTML(state.from,'From')}</div>
+      <div class="pcard">${partyHTML(state.to,'To')}</div>
     </div>
   `;
 
   if(state.tpl===2){
     box.innerHTML=`<div class="t2page">
       <div class="blob b1"></div><div class="blob b2"></div>
-      <div class="title"><div><b>INVOICE</b> <small>#${esc(state.no)}</small></div><div>Date: ${esc(state.date)}</div></div>
+      ${headerBlock}
       ${partiesBlock}
       <table><colgroup><col style="width:7%"><col style="width:15%"><col><col style="width:16%"><col style="width:9%"><col style="width:17%"></colgroup>
         <tr><th class="ctr">#</th><th>Code</th><th>Description</th><th class="num">Price</th><th class="ctr">Qty</th><th class="num">Total</th></tr>
@@ -436,7 +443,7 @@ function renderAll(){
     </div>`;
   } else if(state.tpl===3){
     box.innerHTML=`<div class="t2page t3">
-      <div class="hd3"><div><b>INVOICE</b></div><div style="text-align:right"><b>#${esc(state.no)}</b><br>Date: ${esc(state.date)}</div></div>
+      ${headerBlock}
       ${partiesBlock}
       <table><colgroup><col style="width:7%"><col style="width:15%"><col><col style="width:16%"><col style="width:9%"><col style="width:17%"></colgroup>
         <tr><th class="ctr">#</th><th>Code</th><th>Description</th><th class="num">Price</th><th class="ctr">Qty</th><th class="num">Total</th></tr>
@@ -449,8 +456,8 @@ function renderAll(){
     </div>`;
   } else if(state.tpl===4){
     box.innerHTML=`<div class="t2page t4">
-      <div class="wave" style="top:-24px;border-radius:0 0 60% 40%/0 0 100% 60%"></div>
-      <div class="top4"><h1>INVOICE</h1><div style="text-align:right"><b>Invoice No:</b> ${esc(state.no)}<br><b>Date:</b> ${esc(state.date)}</div></div>
+      <div class="wave" style="top:-22px;border-radius:0 0 60% 40%/0 0 100% 60%"></div>
+      ${headerBlock}
       ${partiesBlock}
       <table><colgroup><col style="width:7%"><col style="width:15%"><col><col style="width:16%"><col style="width:9%"><col style="width:17%"></colgroup>
         <tr><th class="ctr">#</th><th>Code</th><th>Description</th><th class="num">Price</th><th class="ctr">Qty</th><th class="num">Total</th></tr>
@@ -460,11 +467,17 @@ function renderAll(){
         <div><b>Payment Method</b><br>${esc(state.pay)}<br><br><b>Terms & Conditions</b><br>${esc(state.terms)}</div>
         <div class="box4">${sumLines}</div>
       </div>
-      <div class="wave" style="bottom:-24px;border-radius:40% 60% 0 0/60% 100% 0 0"></div>
+      <div class="wave" style="bottom:-22px;border-radius:40% 60% 0 0/60% 100% 0 0"></div>
     </div>`;
   } else if(state.tpl===5){
     box.innerHTML=`<div class="t2page t5">
-      <div class="top5"><div class="band">INVOICE</div><div style="text-align:right"><b>#${esc(state.no)}</b><br>Date: ${esc(state.date)}</div></div>
+      <div class="inv-header">
+        ${logoBoxHTML()}
+        <div style="text-align:right">
+          <div class="band">INVOICE</div>
+          <div class="inv-sub"><b>No:</b> ${esc(state.no)} &nbsp;|&nbsp; <b>Date:</b> ${esc(state.date)}</div>
+        </div>
+      </div>
       ${partiesBlock}
       <table><colgroup><col style="width:7%"><col style="width:15%"><col><col style="width:16%"><col style="width:9%"><col style="width:17%"></colgroup>
         <tr><th class="ctr">#</th><th>Code</th><th>Description</th><th class="num">Price</th><th class="ctr">Qty</th><th class="num">Total</th></tr>
@@ -479,7 +492,7 @@ function renderAll(){
   } else if(state.tpl===6){
     const paidVal=num(state.paid);
     box.innerHTML=`<div class="t2page t6">
-      <div class="hd6"><h1>Invoice</h1><div style="text-align:right"><b>Invoice #</b> ${esc(state.no)}<br><b>Date:</b> ${esc(state.date)}</div></div>
+      ${headerBlock}
       ${partiesBlock}
       <table><colgroup><col style="width:7%"><col style="width:15%"><col><col style="width:16%"><col style="width:9%"><col style="width:17%"></colgroup>
         <tr><th class="ctr">#</th><th>Code</th><th>Description</th><th class="num">Price</th><th class="ctr">Qty</th><th class="num">Total</th></tr>
@@ -505,7 +518,7 @@ function renderItemsForm(){
   state.items.forEach((it,idx)=>{
     const row=document.createElement('div');
     row.className='item';
-    [['title','Description'],['code','Code'],['price','Price'],['qty','Qty']].forEach(([k,ph])=>{
+    [['title','اسم الصنف'],['code','الكود'],['price','السعر'],['qty','الكمية']].forEach(([k,ph])=>{
       const inp=document.createElement('input');
       inp.placeholder=ph;inp.value=it[k];
       if(k==='price'||k==='qty')inp.inputMode='decimal';
@@ -568,8 +581,8 @@ $('#file').onchange=e=>{
 let armed;
 $('#reset').onclick=e=>{
   const b=e.target;
-  if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='New Invoice (+1)'},3000);b.textContent='Click again to confirm';return}
-  clearTimeout(armed);armed=0;b.textContent='New Invoice (+1)';
+  if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='فاتورة جديدة (+1)'},3000);b.textContent='اضغط تاني للتأكيد';return}
+  clearTimeout(armed);armed=0;b.textContent='فاتورة جديدة (+1)';
   state.no=state.no.replace(/\d+(?=\D*$)/,n=>String(+n+1).padStart(n.length,'0'));
   state.date=new Date().toISOString().slice(0,10);
   state.to={name:'',phone:'',web:'',email:'',addr:'',tax:'',cr:''};
@@ -581,7 +594,7 @@ $('#reset').onclick=e=>{
 // Print & Save PDF
 $('#printBtn').onclick=()=>window.print();
 $('#pdf').onclick=async e=>{
-  const b=e.currentTarget;b.disabled=true;b.textContent='Exporting PDF...';
+  const b=e.currentTarget;b.disabled=true;b.textContent='جاري التصدير…';
   try{
     await document.fonts.ready;
     const isPortrait=state.tpl>1;
@@ -594,9 +607,9 @@ $('#pdf').onclick=async e=>{
     el.style.zoom=prevZoom;
     pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,W,H);
     pdf.save(`${state.no||'invoice'}.pdf`);
-    b.textContent='Save PDF';
+    b.textContent='حفظ PDF';
   }catch(err){
-    b.textContent='Export Failed - Try Print';
+    b.textContent='ماتمش، جرّب طباعة';
   }
   b.disabled=false;
 };
