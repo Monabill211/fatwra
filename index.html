@@ -89,14 +89,20 @@ body.two .wrap:not(#t2){height:0;padding:0;overflow:hidden}#t2{display:none}body
 .t2page.t5 td{border:1px solid #9aa3b5;text-align:center}
 .t5 .thx{text-align:center;font-size:20px;padding-top:36px}
 .t2page.t5 .foot5{position:absolute;bottom:30px;left:0;right:0;background:var(--h2);color:#fff;display:flex;justify-content:space-between;direction:ltr;padding:12px 48px;font-weight:600}
+.t2page.t6{direction:ltr;text-align:left;font-size:13px}
+.t6 h1{text-align:right;font-weight:400;font-size:36px}.t6 .lg{height:100px;font-size:40px;color:#d11}.t6 .lg img{max-width:220px;max-height:95px}
+.t6 .co{white-space:pre-line;min-height:130px}.t6 .bill{display:flex;justify-content:space-between;padding:14px 0 30px;white-space:pre-line}
+.t2page.t6 table{table-layout:fixed}.t2page.t6 th{background:var(--h2);color:var(--ink2);border:1px solid var(--ln2);text-align:left;height:32px}
+.t2page.t6 td{border:1px solid var(--ln2);text-align:left;vertical-align:top;padding:5px 8px}
+.t6 .sum6{margin-left:auto;width:300px}.t6 .sum6 p{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln2);padding:5px 8px;font-weight:600}
 @page{size:A4 landscape;margin:0}
 @media print{:root{padding:0}body{background:none}#form,.del{display:none}.wrap{padding:0;overflow:visible}.sheet{margin:0!important;break-after:page;zoom:1!important;height:209mm;width:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}[contenteditable]{background:none!important}}
 </style>
 </head>
 <body>
 <div id="form">
-<section class="card"><h2>القالب</h2><button id="tp1">القالب الأزرق</button><button id="tp2">قالب إبداع</button><button id="tp3" class="wide">القالب الكلاسيكي الأخضر</button><button id="tp4" class="wide">القالب الإنجليزي الأزرق</button><button id="tp5" class="wide">القالب الكحلي</button></section>
-<section class="card"><h2>بيانات الفاتورة</h2><label class="wide">هاتف العميل<input id="cphone" type="tel"></label><label class="wide">عنوان العميل (للقالب الكحلي)<input id="caddr"></label><label>رقم الفاتورة<input type="text" data-f="no"></label><label>التاريخ<input type="date" data-f="date"></label><label class="wide">اسم العميل<input type="text" data-f="client"></label><label class="wide">نوع الفاتورة<input type="text" data-f="kind"></label></section>
+<section class="card"><h2>القالب</h2><button id="tp1">القالب الأزرق</button><button id="tp2">قالب إبداع</button><button id="tp3" class="wide">القالب الكلاسيكي الأخضر</button><button id="tp4" class="wide">القالب الإنجليزي الأزرق</button><button id="tp5" class="wide">القالب الكحلي</button><button id="tp6" class="wide">القالب البسيط</button></section>
+<section class="card"><h2>بيانات الفاتورة</h2><label class="wide">المدفوع (للقالب البسيط)<input id="paid" inputmode="decimal"></label><label class="wide">هاتف العميل<input id="cphone" type="tel"></label><label class="wide">عنوان العميل (للقالب الكحلي)<input id="caddr"></label><label>رقم الفاتورة<input type="text" data-f="no"></label><label>التاريخ<input type="date" data-f="date"></label><label class="wide">اسم العميل<input type="text" data-f="client"></label><label class="wide">نوع الفاتورة<input type="text" data-f="kind"></label></section>
 <section class="card"><h2>الشعار والألوان</h2><label class="wide">الشعار<input type="file" id="file" accept="image/*"></label><label>لون العناوين<input type="color" data-v="head"></label><label>خلفية الفاتورة<input type="color" data-v="tint"></label><label>لون الورقة<input type="color" data-v="paper"></label><label>لون الكتابة<input type="color" data-v="ink"></label><label id="decobox">لون الزخرفة<input type="color" id="deco"></label><label>لون الخطوط<input type="color" data-v="line"></label></section>
 <section class="card"><h2>بيانات الشركة</h2><label class="wide">بالعربي (كل معلومة في سطر)<textarea rows="4" data-f="ar"></textarea></label><label class="wide">بالإنجليزي (كل معلومة في سطر)<textarea rows="4" data-f="en"></textarea></label><label class="wide">السجل والملف الضريبي<input type="text" data-f="legal"></label></section>
 <section class="card"><h2>الأصناف (الاسم / الكود / السعر / الكمية)</h2><div id="items"></div><button class="wide" id="add">+ إضافة صنف</button></section>
@@ -285,9 +291,10 @@ $('#pdf').onclick=async e=>{
 let tpl=1,c2={head:'#4f9aa0',paper:'#dfe2d0',ink:'#333333',line:'#77776f',deco:'#ffc56e'},cphone='',c3={head:'#15923a',paper:'#ffffff',ink:'#222222',line:'#15923a'};
 let c4={head:'#283f8f',paper:'#ffffff',ink:'#111111',line:'#283f8f'};
 let c5={head:'#1f3354',paper:'#ffffff',ink:'#1b2233',line:'#1f3354'},caddr='';
-const pal=()=>tpl==5?c5:tpl==4?c4:tpl==3?c3:c2;
-try{const x=JSON.parse(localStorage.getItem('invoice-t2'));if(x){tpl=x.tpl;c2=x.c2;cphone=x.cphone;c3=x.c3||c3;c4=x.c4||c4;c5=x.c5||c5;caddr=x.caddr||''}}catch(e){}
-const keep=()=>{try{localStorage.setItem('invoice-t2',JSON.stringify({tpl,c2,c3,c4,c5,cphone,caddr}))}catch(e){}};
+let c6={head:'#e6e6e6',paper:'#ffffff',ink:'#222222',line:'#777777'},paid='';
+const pal=()=>tpl==6?c6:tpl==5?c5:tpl==4?c4:tpl==3?c3:c2;
+try{const x=JSON.parse(localStorage.getItem('invoice-t2'));if(x){tpl=x.tpl;c2=x.c2;cphone=x.cphone;c3=x.c3||c3;c4=x.c4||c4;c5=x.c5||c5;caddr=x.caddr||'';c6=x.c6||c6;paid=x.paid||''}}catch(e){}
+const keep=()=>{try{localStorage.setItem('invoice-t2',JSON.stringify({tpl,c2,c3,c4,c5,c6,cphone,caddr,paid}))}catch(e){}};
 const esc=v=>String(v).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const get=k=>F[k]().innerText.trim();
 function fit2(){document.querySelectorAll('.t2page').forEach(p=>p.style.zoom=Math.min(1,(innerWidth-16)/794))}
@@ -298,6 +305,7 @@ function render2(){
  if(tpl==3)return render3(box,rows);
  if(tpl==4)return render4(box,rows);
  if(tpl==5)return render5(box,rows);
+ if(tpl==6)return render6(box,rows);
  const pages=[];let i=0;
  while(rows.length-i>8){const n=Math.min(17,rows.length-i-1);pages.push(rows.slice(i,i+=n))}
  pages.push(rows.slice(i));
@@ -365,8 +373,23 @@ function render5(box,rows){
   <div class="thx">مع خالص الشكر</div><div class="foot5"><span>✆ ${esc(en[2]||'')}</span><span>✉ ${esc(en[3]||'')}</span></div>`:''}</div>`}).join('');
  fit2();
 }
+function render6(box,rows){
+ const pages=[];let i=0;
+ while(rows.length-i>9){const n=Math.min(20,rows.length-i-1);pages.push(rows.slice(i,i+=n))}
+ pages.push(rows.slice(i));
+ const img=$('.logo img'),en=get('en'),rate=num($('#rate').textContent),v=id=>num($('#'+id).textContent);
+ const f=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const line=(l,x)=>`<p><span>${l}</span><span>${f(x)} L.E.</span></p>`;
+ box.innerHTML=pages.map((list,n)=>{const last=n==pages.length-1;
+  return `<div class="t2page t6">${n?'':`<h1>Invoice</h1><div class="lg">${img?`<img src="${esc(img.src)}" alt="">`:'logo'}</div><div class="co">${esc(en)}</div>
+  <div class="bill"><div><b>Bill to:</b>\n<bdi>${esc(get('client'))}</bdi>\n<bdi>${esc(caddr)}</bdi>\n<bdi>${esc(cphone)}</bdi></div><div><b>Invoice #</b> ${esc(get('no'))}\n<b>Invoice Date</b> ${esc(get('date'))}</div></div>`}
+  <table><colgroup><col style="width:13%"><col><col style="width:13%"><col style="width:9%"><col style="width:12%"><col style="width:15%"></colgroup><tr><th>Item</th><th>Description</th><th>Unit Price</th><th>Qty</th><th>Discount</th><th>Subtotal</th></tr>
+  ${list.map(c=>`<tr><td>${esc(c[1])}</td><td><bdi>${esc(c[2])}</bdi></td><td>${esc(c[3])}</td><td>${esc(c[4])}</td><td>${rate}%</td><td>${f(num(c[5])*(1-rate/100))}</td></tr>`).join('')}</table>
+  ${last?`<div class="sum6">${line('Subtotal:',v('sub'))}${line('Discount:',-v('disc'))}${line(`القيمة المضافة (${esc(get('tax'))}%):`,v('tax'))}${num(get('extra'))?line('Shipping:',num(get('extra'))):''}${line('Total:',v('net'))}${line('Paid:',num(paid))}${line('Balance Due:',v('net')-num(paid))}</div>`:''}</div>`}).join('');
+ fit2();
+}
 function use(n){tpl=n;document.body.classList.toggle('two',n>1);
- $('#tp1').style.background=n==1?'#4f8522':'';$('#tp2').style.background=n==2?'#4f8522':'';$('#tp3').style.background=n==3?'#4f8522':'';$('#tp4').style.background=n==4?'#4f8522':'';$('#tp5').style.background=n==5?'#4f8522':'';
+ $('#tp1').style.background=n==1?'#4f8522':'';$('#tp2').style.background=n==2?'#4f8522':'';$('#tp3').style.background=n==3?'#4f8522':'';$('#tp4').style.background=n==4?'#4f8522':'';$('#tp5').style.background=n==5?'#4f8522':'';$('#tp6').style.background=n==6?'#4f8522':'';
  $('#decobox').hidden=n!=2;$('[data-v=tint]').closest('label').hidden=n>1;
  document.querySelectorAll('[data-v]').forEach(i=>i.value=(n>1&&pal()[i.dataset.v])||colors[i.dataset.v]);
  $('#deco').value=c2.deco;keep();render2();fit()}
@@ -375,7 +398,10 @@ $('#deco').oninput=e=>{c2.deco=e.target.value;keep();render2()};
 $('#cphone').value=cphone;
 $('#cphone').oninput=e=>{cphone=e.target.value;keep();render2()};
 $('#reset').addEventListener('click',()=>{if(!armed){cphone=$('#cphone').value='';keep();render2()}});
-$('#tp1').onclick=()=>use(1);$('#tp2').onclick=()=>use(2);$('#tp3').onclick=()=>use(3);$('#tp4').onclick=()=>use(4);$('#tp5').onclick=()=>use(5);
+$('#tp1').onclick=()=>use(1);$('#tp2').onclick=()=>use(2);$('#tp3').onclick=()=>use(3);$('#tp4').onclick=()=>use(4);$('#tp5').onclick=()=>use(5);$('#tp6').onclick=()=>use(6);
+$('#paid').value=paid;
+$('#paid').oninput=e=>{paid=e.target.value;keep();render2()};
+$('#reset').addEventListener('click',()=>{if(!armed){paid=$('#paid').value='';keep();render2()}});
 $('#caddr').value=caddr;
 $('#caddr').oninput=e=>{caddr=e.target.value;keep();render2()};
 $('#reset').addEventListener('click',()=>{if(!armed){caddr=$('#caddr').value='';keep();render2()}});
