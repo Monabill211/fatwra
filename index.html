@@ -375,6 +375,13 @@ const esc=v=>String(v||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const num=v=>parseFloat(String(v||'').replace(/[^\d.-]/g,''))||0;
 const fmt=n=>`${state.curr?state.curr+' ':''}${Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
 const fmtPlain=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtDate=d=>{
+  if(!d)return'';
+  const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m)return d;
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${Number(m[3])} ${months[Number(m[2])-1]} ${m[1]}`;
+};
 
 function partyHTML(p,title){
   const rows=[`<div class="ft-h">${title}</div>`];
@@ -409,6 +416,7 @@ function renderAll(){
   }
   const {rows,sub,disc,tax,extra,net,totalQty}=calcTotals();
   const legal=[state.from.cr?`CR No: ${state.from.cr}`:'',state.from.tax?`Tax ID: ${state.from.tax}`:''].filter(Boolean).join(' – ');
+  const dateStr=fmtDate(state.date);
 
   // Template 1
   const logoEl=$('#logo');
@@ -419,7 +427,7 @@ function renderAll(){
   $('#t1-from').innerHTML=partyHTML(state.from,'From');
   $('#t1-to').innerHTML=partyHTML(state.to,'To');
   $('#t1-no').textContent=state.no;
-  $('#t1-date').textContent=state.date;
+  $('#t1-date').textContent=dateStr;
   $('#t1-kind').textContent=state.kind;
   $('#t1-pay-top').textContent=state.pay;
   $('#rate-lbl').textContent=num(state.rate);
@@ -466,7 +474,7 @@ function renderAll(){
         <div class="title-red">
           <h1>${esc(state.kind||'INVOICE')} #${esc(state.no)}</h1>
           <div class="meta-red">
-            <b>Date:</b> ${esc(state.date)}<br>
+            <b>Date:</b> ${esc(dateStr)}<br>
             <b>Currency:</b> ${esc(state.curr)}
           </div>
         </div>
@@ -484,7 +492,7 @@ function renderAll(){
       <div class="red-bottom">
         <div class="red-notes">
           <h3>Notes</h3>
-          <div class="red-note-meta"><span>Date: ${esc(state.date)}</span><span>Payment: ${esc(state.pay)}</span></div>
+          <div class="red-note-meta"><span>Date: ${esc(dateStr)}</span><span>Payment: ${esc(state.pay)}</span></div>
           <div class="red-note-box">${esc(state.terms)}</div>
         </div>
         <div class="red-totals">
@@ -507,7 +515,7 @@ function renderAll(){
         <div class="chq">Checks payable to<br>${esc(state.from.name)}</div>
       </div>
       <div class="info">
-        <div>Date: ${esc(state.date)}</div>
+        <div>Date: ${esc(dateStr)}</div>
         <div>Invoice No: ${esc(state.no)}</div>
       </div>
       ${partiesHTML}
@@ -534,7 +542,7 @@ function renderAll(){
 
       <div class="gray-meta">
         <div class="gray-meta-item"><div class="gm-k">Invoice No</div><div class="gm-v">${esc(state.no)}</div></div>
-        <div class="gray-meta-item"><div class="gm-k">Date</div><div class="gm-v">${esc(state.date)}</div></div>
+        <div class="gray-meta-item"><div class="gm-k">Date</div><div class="gm-v">${esc(dateStr)}</div></div>
         <div class="gray-meta-item"><div class="gm-k">Payment</div><div class="gm-v">${esc(state.pay)}</div></div>
         <div class="gray-meta-item"><div class="gm-k">Currency</div><div class="gm-v">${esc(state.curr)}</div></div>
       </div>
@@ -571,7 +579,7 @@ function renderAll(){
         <div class="band">INVOICE</div>
       </div>
       <div class="web">${esc(state.from.web)}</div>
-      <div class="meta5"><span>Invoice #${esc(state.no)}</span><span>Date: ${esc(state.date)}</span></div>
+      <div class="meta5"><span>Invoice #${esc(state.no)}</span><span>Date: ${esc(dateStr)}</span></div>
       ${partiesHTML}
       <table>
         <colgroup><col style="width:8%"><col><col style="width:18%"><col style="width:11%"><col style="width:18%"></colgroup>
