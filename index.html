@@ -168,11 +168,14 @@ body.two #t2{display:block}
 .t6 .sum6{margin-left:auto;width:300px;margin-top:10px}
 .t6 .sum6 p{display:flex;justify-content:space-between;border-bottom:1px solid var(--ln2);padding:5px 8px;font-weight:600;font-size:12.5px}
 
+/* Print Fix */
+@page{margin:0}
 @media print{
-  body{background:#fff}
+  html,body{background:#fff;margin:0!important;padding:0!important;direction:ltr!important;width:100%!important;height:auto!important}
   #form{display:none!important}
-  .wrap{padding:0;overflow:visible}
-  .sheet,.t2page{margin:0!important;box-shadow:none!important;zoom:1!important;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{padding:0!important;margin:0!important;overflow:visible!important}
+  .sheet{width:297mm!important;height:209mm!important;margin:0!important;box-shadow:none!important;zoom:1!important;break-after:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .t2page{width:210mm!important;height:296mm!important;margin:0!important;box-shadow:none!important;zoom:1!important;break-after:auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -669,7 +672,13 @@ $('#reset').onclick=e=>{
 };
 
 // Print & Save PDF
-$('#printBtn').onclick=()=>window.print();
+$('#printBtn').onclick=()=>{
+  let st=$('#print-orient');
+  if(!st){st=document.createElement('style');st.id='print-orient';document.head.append(st)}
+  st.textContent=`@page{size:A4 ${state.tpl>1?'portrait':'landscape'};margin:0}`;
+  window.print();
+};
+
 $('#pdf').onclick=async e=>{
   const b=e.currentTarget;b.disabled=true;b.textContent='جاري التصدير…';
   try{
@@ -697,4 +706,3 @@ renderAll();
 </script>
 </body>
 </html>
- 
