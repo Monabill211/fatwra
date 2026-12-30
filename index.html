@@ -380,8 +380,9 @@ const fmtDate=d=>{
   const m=String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if(!m)return d;
   const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  return `${Number(m[3])} ${months[Number(m[2])-1]} ${m[1]}`;
+  return `${months[Number(m[2])-1]} , ${Number(m[3])} , ${m[1]}`;
 };
+
 
 function partyHTML(p,title){
   const rows=[`<div class="ft-h">${title}</div>`];
